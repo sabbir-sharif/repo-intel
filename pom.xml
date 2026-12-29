@@ -27,6 +27,12 @@
             <artifactId>org.eclipse.jgit</artifactId>
             <version>7.8.1.202611041320-r</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.github.javaparser</groupId>
+            <artifactId>javaparser-core</artifactId>
+            <version>3.29.0</version>
+        </dependency>
     </dependencies>
 
     <build>
