@@ -1,6 +1,8 @@
+
 package dev.repointel.cli;
 
 import dev.repointel.analysis.RepositoryReport;
+import dev.repointel.analysis.RepositoryScanResult;
 import dev.repointel.analysis.RepositoryScanner;
 import dev.repointel.git.GitRepositoryManager;
 
@@ -41,11 +43,20 @@ public class AnalyzeCommand implements Callable<Integer> {
 
             Path repositoryPath = resolveRepositoryLocation();
 
-            // Existing scanner is reused without modification.
-            RepositoryReport report =
+            // Scan the repository and collect Java source paths.
+            RepositoryScanResult scanResult =
                     repositoryScanner.scan(repositoryPath);
 
+            RepositoryReport report = scanResult.report();
+
             printReport(report);
+
+            // Display the number of discovered Java source files.
+            System.out.println();
+            System.out.println(
+                    "Java Source Files: " +
+                            scanResult.javaFiles().size()
+            );
 
             return 0;
 
@@ -97,11 +108,9 @@ public class AnalyzeCommand implements Callable<Integer> {
         try {
             uri = URI.create(location);
         } catch (IllegalArgumentException exception) {
-            // Invalid URI syntax: treat input as a local path.
             return validateLocalPath(Path.of(location));
         }
 
-        // A URL-like input must be validated by GitRepositoryManager.
         if (uri.getScheme() != null) {
 
             Path destination = createCloneDestination(location);

@@ -1,3 +1,4 @@
+
 package dev.repointel.analysis;
 
 import java.io.IOException;
@@ -37,7 +38,7 @@ public class RepositoryScanner {
                     "Cargo.toml"
             );
 
-    public RepositoryReport scan(Path repositoryPath)
+    public RepositoryScanResult scan(Path repositoryPath)
             throws IOException {
 
         Path root = repositoryPath
@@ -67,6 +68,9 @@ public class RepositoryScanner {
 
         Set<String> importantFiles =
                 new TreeSet<>();
+
+        List<Path> javaFiles =
+                new ArrayList<>();
 
         Files.walkFileTree(
                 root,
@@ -106,7 +110,6 @@ public class RepositoryScanner {
                         }
 
                         fileCount[0]++;
-
                         totalBytes[0] += attrs.size();
 
                         String fileName =
@@ -125,6 +128,13 @@ public class RepositoryScanner {
                             importantFiles.add(
                                     root.relativize(file).toString()
                             );
+                        }
+
+                        // Collect Java source file paths.
+                        if (fileName.toLowerCase(Locale.ROOT)
+                                .endsWith(".java")) {
+
+                            javaFiles.add(file);
                         }
 
                         return FileVisitResult.CONTINUE;
@@ -156,7 +166,7 @@ public class RepositoryScanner {
                 }
         );
 
-        return new RepositoryReport(
+        RepositoryReport report = new RepositoryReport(
                 root,
                 fileCount[0],
                 directoryCount[0],
@@ -168,6 +178,11 @@ public class RepositoryScanner {
                         new TreeSet<>(importantFiles)
                 ),
                 warnings[0]
+        );
+
+        return new RepositoryScanResult(
+                report,
+                List.copyOf(javaFiles)
         );
     }
 
@@ -184,4 +199,3 @@ public class RepositoryScanner {
                 .toLowerCase(Locale.ROOT);
     }
 }
-
