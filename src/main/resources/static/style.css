@@ -1,0 +1,1166 @@
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg: #171a15;
+    --sidebar: #1c2019;
+    --surface: #20241d;
+    --surface-light: #292e24;
+
+    --border: #414838;
+    --border-soft: #32392d;
+
+    --text: #d5d0bc;
+    --muted: #969985;
+
+    --green: #b5c58a;
+    --green-bright: #c9dc91;
+    --amber: #d4a45e;
+    --red: #d77b68;
+
+    --radius: 3px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(255,255,255,0.012) 4px
+        ),
+        var(--bg);
+
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 27px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 5px 40px;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+
+    background: var(--green);
+    color: #171a15;
+
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 25px;
+    font-weight: bold;
+
+    border: 1px solid var(--green-bright);
+    border-radius: 2px;
+}
+
+.brand h2 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 20px;
+    letter-spacing: -1px;
+    color: var(--green);
+}
+
+.brand h2 span {
+    color: var(--amber);
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+.sidebar-label {
+    color: var(--amber);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin: 0 10px 13px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 10px;
+    margin-bottom: 3px;
+
+    color: var(--muted);
+    border: 1px solid transparent;
+
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #30372a;
+    color: var(--green-bright);
+    border-color: var(--border);
+}
+
+.nav-item.active::before {
+    content: ">";
+    color: var(--amber);
+    font-weight: bold;
+}
+
+.nav-icon {
+    width: 17px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.engine-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+    border: 1px solid var(--border);
+    background: #252a21;
+}
+
+.engine-status strong {
+    display: block;
+    font-size: 10px;
+    color: var(--green);
+}
+
+.engine-status small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    background: var(--green-bright);
+    border-radius: 50%;
+    box-shadow: 0 0 5px #b5c58a66;
+    display: inline-block;
+}
+
+.version {
+    margin-top: 18px;
+    text-align: center;
+    color: #777c6d;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* MAIN */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 1700px;
+    margin: auto;
+    padding: 32px 40px 20px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 29px;
+}
+
+.breadcrumb {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.breadcrumb span {
+    color: var(--amber);
+    margin: 0 8px;
+}
+
+.topbar h1 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 27px;
+    font-weight: 400;
+    color: var(--green);
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.api-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green);
+    font-size: 10px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-light);
+    color: var(--amber);
+    border: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+}
+
+
+/* ANALYSIS FORM */
+
+.analyze-panel {
+    padding: 24px;
+    margin-bottom: 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    position: relative;
+}
+
+.analyze-panel::before {
+    content: "INPUT / 001";
+    position: absolute;
+    right: 15px;
+    top: -8px;
+    padding: 0 8px;
+    background: var(--surface);
+    color: var(--amber);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.analyze-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 21px;
+}
+
+.eyebrow {
+    font-size: 9px;
+    color: var(--amber);
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+.analyze-heading h2 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--green);
+}
+
+.analyze-heading p {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 10px;
+}
+
+.github-mark {
+    color: var(--amber);
+    font-size: 28px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 5px 6px 5px 13px;
+
+    border: 1px solid var(--border);
+    background: #151912;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--green);
+}
+
+.input-prefix {
+    color: var(--amber);
+    font-size: 18px;
+}
+
+.input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--green-bright);
+    font-size: 11px;
+}
+
+.input-wrapper input::placeholder {
+    color: #747a67;
+}
+
+.input-wrapper button {
+    padding: 12px 17px;
+
+    border: 1px solid #9aab6e;
+    background: var(--green);
+
+    color: #171a15;
+    font-size: 10px;
+    font-weight: 700;
+
+    transition: 0.15s;
+}
+
+.input-wrapper button:hover {
+    background: var(--green-bright);
+}
+
+.input-wrapper button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#buttonIcon {
+    margin-left: 10px;
+}
+
+.input-footer {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.input-footer span:first-child {
+    color: var(--green);
+}
+
+.separator {
+    margin: 0 8px;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    font-size: 10px;
+}
+
+.message.success {
+    color: var(--green-bright);
+    background: #293224;
+    border-color: #64744b;
+}
+
+.message.error {
+    color: #ef9b89;
+    background: #30221d;
+    border-color: #82503f;
+}
+
+.message.loading {
+    color: var(--amber);
+    background: #2c291e;
+    border-color: #76633e;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* EMPTY STATE */
+
+.empty-state {
+    border: 1px dashed var(--border);
+    background: var(--surface);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-illustration {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+}
+
+.empty-circle {
+    position: absolute;
+    border: 1px solid #718052;
+    border-radius: 0;
+    transform: rotate(45deg);
+}
+
+.circle-one {
+    width: 85px;
+    height: 85px;
+}
+
+.circle-two {
+    width: 60px;
+    height: 60px;
+}
+
+.empty-code {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 29px;
+    color: var(--green);
+}
+
+.empty-state h2 {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--green);
+    font-weight: 400;
+    font-size: 19px;
+}
+
+.empty-state p {
+    max-width: 460px;
+    margin: 12px auto 22px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.empty-features {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.empty-features span {
+    border: 1px solid var(--border);
+    color: var(--amber);
+    padding: 7px 10px;
+    font-size: 9px;
+}
+
+
+/* REPORT */
+
+.report-section {
+    margin-bottom: 23px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--green);
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.repository-url {
+    margin-top: 7px;
+    font-size: 9px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.completed-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+
+    background: #293224;
+    border: 1px solid #64744b;
+
+    color: var(--green-bright);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.completed-badge span {
+    width: 6px;
+    height: 6px;
+    background: var(--green-bright);
+}
+
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.stat-card {
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.stat-icon {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+}
+
+.purple {
+    color: var(--green);
+    background: #343b2b;
+}
+
+.blue {
+    color: #9eafbd;
+    background: #29333a;
+}
+
+.green {
+    color: var(--green-bright);
+    background: #293224;
+}
+
+.orange {
+    color: var(--amber);
+    background: #352d21;
+}
+
+.stat-card h3 {
+    margin: 15px 0 5px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 29px;
+    font-weight: 400;
+    color: var(--green);
+}
+
+.stat-card small {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+
+/* ANALYTICS */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 19px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h3 {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.panel-heading p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.panel-menu {
+    color: var(--amber);
+}
+
+.java-badge {
+    padding: 5px 8px;
+    border: 1px solid #76633e;
+    color: var(--amber);
+    font-size: 9px;
+}
+
+
+/* EXTENSION DISTRIBUTION */
+
+.extension-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.extension-row {
+    display: grid;
+    grid-template-columns: 85px 1fr 35px;
+    align-items: center;
+    gap: 10px;
+}
+
+.extension-name {
+    font-size: 9px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.extension-track {
+    height: 7px;
+    background: #363b30;
+}
+
+.extension-fill {
+    height: 100%;
+    background: var(--green);
+}
+
+.extension-count {
+    text-align: right;
+    color: var(--amber);
+    font-size: 9px;
+}
+
+
+/* JAVA INTELLIGENCE */
+
+.java-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 13px;
+}
+
+.java-metric {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+}
+
+.java-metric strong {
+    display: block;
+    color: var(--green);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.java-metric small {
+    display: block;
+    margin-top: 4px;
+    font-size: 8px;
+    color: var(--muted);
+}
+
+.parsing-progress {
+    margin-top: 21px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 9px;
+    margin-bottom: 9px;
+}
+
+.progress-label strong {
+    color: var(--green-bright);
+}
+
+.progress-track {
+    height: 6px;
+    background: #393e32;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.4s;
+}
+
+
+/* IMPORTANT FILES */
+
+.important-panel {
+    margin-bottom: 15px;
+}
+
+.detected-count,
+.file-count {
+    color: var(--amber);
+    font-size: 9px;
+}
+
+.important-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.important-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+
+    background: #292e24;
+    border: 1px solid var(--border);
+
+    color: var(--text);
+    font-size: 9px;
+}
+
+.important-file span {
+    color: var(--amber);
+}
+
+
+/* JAVA SOURCE TABLE */
+
+.files-panel {
+    padding-bottom: 13px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+thead {
+    background: #2a3025;
+}
+
+th {
+    padding: 12px;
+    color: var(--amber);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--muted);
+    font-size: 9px;
+}
+
+td:first-child {
+    color: var(--green);
+}
+
+.package-name {
+    color: #b3bca1;
+}
+
+.type-list {
+    color: #a5b6c0;
+}
+
+.method-list {
+    color: var(--text);
+}
+
+.parse-status {
+    padding: 4px 7px;
+    color: var(--green-bright);
+    background: #303a27;
+    border: 1px solid #536340;
+    font-size: 8px;
+}
+
+.parse-status.failed {
+    color: #e99b86;
+    background: #38271f;
+    border-color: #82503f;
+}
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 4px 3px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination button {
+    padding: 6px 10px;
+    color: var(--green);
+    background: #292e24;
+    border: 1px solid var(--border);
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #3a422e;
+}
+
+.pagination button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 25px 0 8px;
+    color: #777c6d;
+    font-size: 8px;
+    letter-spacing: 0.5px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+
+    .sidebar {
+        width: 205px;
+    }
+
+    .main-content {
+        padding: 25px 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 13px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .input-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .input-wrapper input {
+        width: calc(100% - 40px);
+    }
+
+    .input-wrapper button {
+        width: 100%;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 430px) {
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 22px;
+    }
+
+    .java-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   ANALYSIS REPORT - READABILITY IMPROVEMENTS
+   ========================================= */
+
+/* Increase report text sizes without changing layout */
+
+.report-section {
+    font-size: 14px;
+}
+
+.repository-url {
+    font-size: 12px;
+}
+
+.completed-badge {
+    font-size: 11px;
+}
+
+.stat-top {
+    font-size: 11px;
+}
+
+.stat-card small {
+    font-size: 11px;
+}
+
+.panel-heading p {
+    font-size: 11px;
+}
+
+.extension-name,
+.extension-count {
+    font-size: 11px;
+}
+
+.java-metric small {
+    font-size: 10px;
+}
+
+.detected-count,
+.file-count {
+    font-size: 11px;
+}
+
+.important-file {
+    font-size: 11px;
+}
+
+th {
+    font-size: 10px;
+}
+
+td {
+    font-size: 11px;
+}
+
+.parse-status {
+    font-size: 10px;
+}
+
+.table-footer {
+    font-size: 11px;
+}
+
+/* =========================================
+   LIGHT MODE
+   ========================================= */
+
+@media (prefers-color-scheme: light) {
+
+    .report-section {
+        --report-text: #252820;
+        --report-muted: #555b50;
+        --report-surface: #f5f3e9;
+        --report-surface-light: #e9e7dc;
+        --report-border: #b9bdac;
+        --report-heading: #465b32;
+        --report-accent: #795522;
+    }
+
+    .report-section .stat-card,
+    .report-section .panel {
+        background: var(--report-surface);
+        border-color: var(--report-border);
+    }
+
+    .report-section .section-heading h2,
+    .report-section .stat-card h3,
+    .report-section .panel-heading h3,
+    .report-section .java-metric strong,
+    .report-section td:first-child {
+        color: var(--report-heading);
+    }
+
+    .report-section .repository-url,
+    .report-section .stat-top,
+    .report-section .stat-card small,
+    .report-section .panel-heading p,
+    .report-section .java-metric small,
+    .report-section .table-footer {
+        color: var(--report-muted);
+    }
+
+    .report-section .extension-name,
+    .report-section .important-file,
+    .report-section .method-list,
+    .report-section td {
+        color: var(--report-text);
+    }
+
+    .report-section .important-file {
+        background: var(--report-surface-light);
+        border-color: var(--report-border);
+    }
+
+    .report-section thead {
+        background: #dedfd2;
+    }
+
+    .report-section th {
+        color: var(--report-accent);
+    }
+
+    .report-section td {
+        border-bottom-color: #d0d2c5;
+    }
+
+    .report-section .package-name {
+        color: #52634b;
+    }
+
+    .report-section .type-list {
+        color: #425b69;
+    }
+
+    .report-section .pagination button {
+        color: var(--report-heading);
+        background: var(--report-surface-light);
+        border-color: var(--report-border);
+    }
+
+    .report-section .pagination button:hover:not(:disabled) {
+        background: #d8ddca;
+    }
+
+    .report-section .completed-badge {
+        background: #e1ead6;
+        border-color: #9eaf87;
+        color: #3d5c2e;
+    }
+
+    .report-section .parse-status {
+        color: #3d5c2e;
+        background: #e1ead6;
+        border-color: #9eaf87;
+    }
+
+    .report-section .parse-status.failed {
+        color: #963f2e;
+        background: #f5e4df;
+        border-color: #d6a398;
+    }
+}

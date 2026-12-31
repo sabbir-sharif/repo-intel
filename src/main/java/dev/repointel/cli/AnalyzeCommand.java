@@ -4,10 +4,10 @@ package dev.repointel.cli;
 import dev.repointel.analysis.RepositoryReport;
 import dev.repointel.analysis.RepositoryScanResult;
 import dev.repointel.analysis.RepositoryScanner;
+import dev.repointel.analysis.code.JavaFileAnalysis;
 import dev.repointel.analysis.code.RepositoryCodeAnalysis;
 import dev.repointel.analysis.code.RepositoryCodeAnalyzer;
 import dev.repointel.git.GitRepositoryManager;
-import dev.repointel.analysis.code.JavaFileAnalysis;
 
 import org.eclipse.jgit.api.errors.GitAPIException;
 
@@ -27,6 +27,9 @@ import java.util.concurrent.Callable;
 )
 public class AnalyzeCommand implements Callable<Integer> {
 
+    private static final Path CLONE_BASE_DIRECTORY =
+            Path.of("F:\\Course\\Java\\Repo-Intel");
+
     @Parameters(
             index = "0",
             description = "Local repository path or GitHub HTTPS URL"
@@ -41,7 +44,6 @@ public class AnalyzeCommand implements Callable<Integer> {
 
     private final RepositoryCodeAnalyzer repositoryCodeAnalyzer =
             new RepositoryCodeAnalyzer();
-
 
     @Override
     public Integer call() {
@@ -93,7 +95,6 @@ public class AnalyzeCommand implements Callable<Integer> {
         }
     }
 
-
     /**
      * Resolve the user's input into a local repository directory.
      *
@@ -122,6 +123,9 @@ public class AnalyzeCommand implements Callable<Integer> {
         if (uri.getScheme() != null) {
 
             Path destination = createCloneDestination(location);
+
+            System.out.println("Cloning repository...");
+            System.out.println("Clone destination: " + destination);
 
             return gitRepositoryManager.cloneRepository(
                     location,
@@ -157,7 +161,8 @@ public class AnalyzeCommand implements Callable<Integer> {
     /**
      * Generate a unique clone destination.
      */
-    private Path createCloneDestination(String repositoryUrl) {
+    private Path createCloneDestination(String repositoryUrl)
+            throws IOException {
 
         URI uri = URI.create(repositoryUrl);
 
@@ -182,10 +187,10 @@ public class AnalyzeCommand implements Callable<Integer> {
                 .toString()
                 .substring(0, 8);
 
-        return Path.of(
-                System.getProperty("user.home"),
-                ".repo-intel",
-                "clones",
+        // Create the base clone directory if it does not exist.
+        Files.createDirectories(CLONE_BASE_DIRECTORY);
+
+        return CLONE_BASE_DIRECTORY.resolve(
                 repositoryName + "-" + uniqueId
         );
     }
@@ -258,7 +263,6 @@ public class AnalyzeCommand implements Callable<Integer> {
         System.out.println("Analysis completed!");
         System.out.println("========================================");
     }
-
 
     private void printCodeAnalysis(
             RepositoryCodeAnalysis codeAnalysis
@@ -352,5 +356,4 @@ public class AnalyzeCommand implements Callable<Integer> {
         System.out.println();
         System.out.println("========================================");
     }
-
 }

@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>RepoIntel — Repository Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">R</div>
+      <div>
+        <h2>REPO<span>INTEL</span></h2>
+        <small>CODEBASE ANALYSIS SYSTEM</small>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">◫</span>
+        Overview
+      </a>
+
+      <a href="#repository-overview" class="nav-item">
+        <span class="nav-icon">⌘</span>
+        Repository
+      </a>
+
+      <a href="#java-analysis" class="nav-item">
+        <span class="nav-icon">☕</span>
+        Java Intelligence
+      </a>
+
+      <a href="#file-analysis" class="nav-item">
+        <span class="nav-icon">▤</span>
+        Source Files
+      </a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="engine-status">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Analysis Engine</strong>
+          <small>Ready to analyze</small>
+        </div>
+      </div>
+
+      <div class="version">
+        REPOINTEL MVP · v0.1.0
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+        <div class="breadcrumb">
+          Workspace <span>/</span> Overview
+        </div>
+        <h1>CODEBASE CONTROL CENTER</h1>
+        <p class="subtitle">
+          SYSTEM READY. WAITING FOR REPOSITORY INPUT.
+        </p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="api-status">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusText">Checking API...</span>
+        </div>
+        <div class="avatar">RI</div>
+      </div>
+
+    </header>
+
+
+    <!-- REPOSITORY INPUT -->
+    <section class="analyze-panel">
+
+      <div class="analyze-heading">
+        <div>
+          <div class="eyebrow">NEW ANALYSIS</div>
+          <h2>Analyze a repository</h2>
+          <p>Enter a public GitHub repository URL to get started.</p>
+        </div>
+
+        <div class="github-mark">⌘</div>
+      </div>
+
+      <form id="analysisForm">
+
+        <div class="input-wrapper">
+          <span class="input-prefix">↗</span>
+
+          <input
+                  type="url"
+                  id="repositoryUrl"
+                  placeholder="https://github.com/owner/repository"
+                  required
+          >
+
+          <button type="submit" id="analyzeButton">
+            <span id="buttonText">EXECUTE ANALYSIS</span>
+            <span id="buttonIcon">→</span>
+          </button>
+        </div>
+
+      </form>
+
+      <div class="input-footer">
+        <span>●</span>
+        Supports public GitHub repositories
+        <span class="separator">·</span>
+        Shallow clone enabled
+      </div>
+
+      <div id="analysisMessage" class="message hidden"></div>
+
+    </section>
+
+
+    <!-- EMPTY STATE -->
+    <section id="emptyState" class="empty-state">
+
+      <div class="empty-illustration">
+        <div class="empty-circle circle-one"></div>
+        <div class="empty-circle circle-two"></div>
+        <div class="empty-code">&lt;/&gt;</div>
+      </div>
+
+      <h2>Your next repository starts here</h2>
+
+      <p>
+        Submit a GitHub repository to discover its structure,
+        technology footprint and Java code statistics.
+      </p>
+
+      <div class="empty-features">
+        <span>Repository metrics</span>
+        <span>File distribution</span>
+        <span>Java intelligence</span>
+      </div>
+
+    </section>
+
+
+    <!-- REPORT -->
+    <div id="reportSection" class="hidden">
+
+      <!-- REPOSITORY OVERVIEW -->
+      <section id="repository-overview" class="report-section">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">ANALYSIS REPORT</div>
+            <h2 id="repositoryName">Repository</h2>
+            <p id="repositoryUrlDisplay" class="repository-url"></p>
+          </div>
+
+          <div class="completed-badge">
+            <span></span>
+            Analysis completed
+          </div>
+        </div>
+
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total Files</span>
+              <span class="stat-icon purple">▤</span>
+            </div>
+            <h3 id="totalFiles">0</h3>
+            <small>Files discovered</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Directories</span>
+              <span class="stat-icon blue">▣</span>
+            </div>
+            <h3 id="totalDirectories">0</h3>
+            <small>Repository folders</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Repository Size</span>
+              <span class="stat-icon green">◈</span>
+            </div>
+            <h3 id="totalSize">0 MB</h3>
+            <small>Total scanned size</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Java Files</span>
+              <span class="stat-icon orange">☕</span>
+            </div>
+            <h3 id="totalJavaFiles">0</h3>
+            <small>Java source files</small>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ANALYTICS -->
+      <section class="analytics-grid">
+
+        <!-- EXTENSIONS -->
+        <div class="panel extension-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>File Distribution</h3>
+              <p>Breakdown by file extension</p>
+            </div>
+            <span class="panel-menu">•••</span>
+          </div>
+
+          <div id="extensionChart" class="extension-chart"></div>
+
+        </div>
+
+
+        <!-- JAVA ANALYSIS -->
+        <div id="java-analysis" class="panel java-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Java Intelligence</h3>
+              <p>Source code parsing overview</p>
+            </div>
+            <span class="java-badge">JAVA</span>
+          </div>
+
+          <div class="java-metrics">
+
+            <div class="java-metric">
+              <div class="metric-icon purple">☕</div>
+              <div>
+                <strong id="parsedFiles">0</strong>
+                <small>Successfully parsed</small>
+              </div>
+            </div>
+
+            <div class="java-metric">
+              <div class="metric-icon blue">◇</div>
+              <div>
+                <strong id="totalTypes">0</strong>
+                <small>Types discovered</small>
+              </div>
+            </div>
+
+            <div class="java-metric">
+              <div class="metric-icon green">ƒ</div>
+              <div>
+                <strong id="totalMethods">0</strong>
+                <small>Methods discovered</small>
+              </div>
+            </div>
+
+            <div class="java-metric">
+              <div class="metric-icon orange">!</div>
+              <div>
+                <strong id="failedFiles">0</strong>
+                <small>Parsing failures</small>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="parsing-progress">
+            <div class="progress-label">
+              <span>Parsing success rate</span>
+              <strong id="parsingRate">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="parsingProgressBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- IMPORTANT FILES -->
+      <section class="panel important-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Important Configuration Files</h3>
+            <p>Key files detected in this repository</p>
+          </div>
+          <span class="detected-count" id="importantCount">0 detected</span>
+        </div>
+
+        <div id="importantFiles" class="important-files"></div>
+
+      </section>
+
+
+      <!-- SOURCE FILE TABLE -->
+      <section id="file-analysis" class="panel files-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Java Source Files</h3>
+            <p>Extracted package, type and method information</p>
+          </div>
+
+          <span class="file-count" id="fileCount">0 files</span>
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+            <thead>
+            <tr>
+              <th>FILE NAME</th>
+              <th>PACKAGE</th>
+              <th>TYPES</th>
+              <th>METHODS</th>
+              <th>STATUS</th>
+            </tr>
+            </thead>
+
+            <tbody id="javaFilesTable"></tbody>
+          </table>
+
+        </div>
+
+        <div class="table-footer">
+          <span id="tableSummary">No files available</span>
+
+          <div class="pagination">
+            <button id="previousPage" disabled>←</button>
+            <span id="pageNumber">1 / 1</span>
+            <button id="nextPage" disabled>→</button>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <footer class="footer">
+      <span>© 2027 RepoIntel</span>
+      <span>Built for developers, by developers.</span>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
