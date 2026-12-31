@@ -305,6 +305,10 @@ mvn exec:java "-Dexec.args=analyze https://github.com/owner/repository.git"
 
 The CLI currently supports repository scanning and Java source file discovery.
 
+to run REST Api
+```bash
+mvn spring-boot:run "-Dspring-boot.run.main-class=dev.repointel.api.RepositoryIntelligenceApiApplication"
+```
 ---
 
 ## Learning and Engineering Goals

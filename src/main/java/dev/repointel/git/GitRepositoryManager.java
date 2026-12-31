@@ -1,3 +1,4 @@
+
 package dev.repointel.git;
 
 import org.eclipse.jgit.api.Git;
@@ -11,29 +12,25 @@ import java.util.stream.Stream;
 
 public class GitRepositoryManager {
 
-    /**
-     * Clones a public GitHub repository into the given destination.
-     *
-     * @param repositoryUrl HTTPS URL of the GitHub repository
-     * @param destination  local directory where the repository will be cloned
-     * @return path to the cloned repository's working directory
-     */
-    public Path cloneRepository(String repositoryUrl, Path destination)
-            throws GitAPIException, IOException {
+    public Path cloneRepository(
+            String repositoryUrl,
+            Path destination
+    ) throws GitAPIException, IOException {
 
         validateGitHubUrl(repositoryUrl);
 
+        String normalizedUrl = repositoryUrl.trim();
+
         Path target = destination.toAbsolutePath().normalize();
 
-        // Create the parent directory if it does not exist.
         Path parent = target.getParent();
 
         if (parent != null) {
             Files.createDirectories(parent);
         }
 
-        // JGit requires the clone destination to be absent or empty.
         if (Files.exists(target)) {
+
             if (!Files.isDirectory(target)) {
                 throw new IllegalArgumentException(
                         "Clone destination is not a directory: " + target
@@ -41,6 +38,7 @@ public class GitRepositoryManager {
             }
 
             try (Stream<Path> contents = Files.list(target)) {
+
                 if (contents.findAny().isPresent()) {
                     throw new IllegalArgumentException(
                             "Clone destination is not empty: " + target
@@ -49,12 +47,8 @@ public class GitRepositoryManager {
             }
         }
 
-        System.out.println("Cloning repository...");
-        System.out.println("Source: " + repositoryUrl);
-        System.out.println("Destination: " + target);
-
         try (Git git = Git.cloneRepository()
-                .setURI(repositoryUrl)
+                .setURI(normalizedUrl)
                 .setDirectory(target.toFile())
                 .setDepth(1)
                 .setTimeout(60)
@@ -77,6 +71,7 @@ public class GitRepositoryManager {
         }
 
         try {
+
             URI uri = URI.create(repositoryUrl.trim());
 
             boolean valid =
@@ -95,6 +90,7 @@ public class GitRepositoryManager {
             }
 
         } catch (IllegalArgumentException exception) {
+
             throw new IllegalArgumentException(
                     "Invalid GitHub repository URL: " + repositoryUrl,
                     exception
@@ -102,4 +98,3 @@ public class GitRepositoryManager {
         }
     }
 }
-

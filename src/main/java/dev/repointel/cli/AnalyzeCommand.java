@@ -4,7 +4,10 @@ package dev.repointel.cli;
 import dev.repointel.analysis.RepositoryReport;
 import dev.repointel.analysis.RepositoryScanResult;
 import dev.repointel.analysis.RepositoryScanner;
+import dev.repointel.analysis.code.RepositoryCodeAnalysis;
+import dev.repointel.analysis.code.RepositoryCodeAnalyzer;
 import dev.repointel.git.GitRepositoryManager;
+import dev.repointel.analysis.code.JavaFileAnalysis;
 
 import org.eclipse.jgit.api.errors.GitAPIException;
 
@@ -36,6 +39,10 @@ public class AnalyzeCommand implements Callable<Integer> {
     private final GitRepositoryManager gitRepositoryManager =
             new GitRepositoryManager();
 
+    private final RepositoryCodeAnalyzer repositoryCodeAnalyzer =
+            new RepositoryCodeAnalyzer();
+
+
     @Override
     public Integer call() {
 
@@ -43,20 +50,20 @@ public class AnalyzeCommand implements Callable<Integer> {
 
             Path repositoryPath = resolveRepositoryLocation();
 
-            // Scan the repository and collect Java source paths.
+            // Step 1: Discover repository files.
             RepositoryScanResult scanResult =
                     repositoryScanner.scan(repositoryPath);
 
+            // Step 2: Generate repository statistics.
             RepositoryReport report = scanResult.report();
 
-            printReport(report);
+            // Step 3: Analyze Java source files.
+            RepositoryCodeAnalysis codeAnalysis =
+                    repositoryCodeAnalyzer.analyze(scanResult);
 
-            // Display the number of discovered Java source files.
-            System.out.println();
-            System.out.println(
-                    "Java Source Files: " +
-                            scanResult.javaFiles().size()
-            );
+            // Step 4: Display both reports.
+            printReport(report);
+            printCodeAnalysis(codeAnalysis);
 
             return 0;
 
@@ -85,6 +92,7 @@ public class AnalyzeCommand implements Callable<Integer> {
             return 1;
         }
     }
+
 
     /**
      * Resolve the user's input into a local repository directory.
@@ -250,4 +258,99 @@ public class AnalyzeCommand implements Callable<Integer> {
         System.out.println("Analysis completed!");
         System.out.println("========================================");
     }
+
+
+    private void printCodeAnalysis(
+            RepositoryCodeAnalysis codeAnalysis
+    ) {
+
+        System.out.println();
+        System.out.println("========================================");
+        System.out.println("          JAVA CODE INTELLIGENCE");
+        System.out.println("========================================");
+
+        System.out.println();
+
+        System.out.println(
+                "Total Java Files: " +
+                        codeAnalysis.totalJavaFiles()
+        );
+
+        System.out.println(
+                "Successfully Parsed: " +
+                        codeAnalysis.successfullyParsedFiles()
+        );
+
+        System.out.println(
+                "Failed to Parse: " +
+                        codeAnalysis.failedFiles()
+        );
+
+        long totalTypes = codeAnalysis.javaFileAnalyses()
+                .stream()
+                .filter(JavaFileAnalysis::successfullyParsed)
+                .mapToLong(file -> file.typeNames().size())
+                .sum();
+
+        long totalMethods = codeAnalysis.javaFileAnalyses()
+                .stream()
+                .filter(JavaFileAnalysis::successfullyParsed)
+                .mapToLong(file -> file.methodNames().size())
+                .sum();
+
+        System.out.println("Total Types: " + totalTypes);
+        System.out.println("Total Methods: " + totalMethods);
+
+        System.out.println();
+        System.out.println("Java File Details");
+        System.out.println("-----------------");
+
+        codeAnalysis.javaFileAnalyses()
+                .stream()
+                .limit(10)
+                .forEach(file -> {
+
+                    System.out.println();
+
+                    System.out.println(
+                            "File: " + file.filePath().getFileName()
+                    );
+
+                    if (file.successfullyParsed()) {
+
+                        System.out.println(
+                                "Package: " + file.packageName()
+                        );
+
+                        System.out.println(
+                                "Types: " + file.typeNames()
+                        );
+
+                        System.out.println(
+                                "Methods: " + file.methodNames()
+                        );
+
+                    } else {
+
+                        System.out.println("Parsing failed.");
+
+                        file.errors().forEach(error ->
+                                System.out.println("Error: " + error)
+                        );
+                    }
+                });
+
+        if (codeAnalysis.totalJavaFiles() > 10) {
+            System.out.println();
+            System.out.println(
+                    "... " +
+                            (codeAnalysis.totalJavaFiles() - 10) +
+                            " additional Java files not displayed."
+            );
+        }
+
+        System.out.println();
+        System.out.println("========================================");
+    }
+
 }
