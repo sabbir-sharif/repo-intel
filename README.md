@@ -1,4 +1,4 @@
-# GitHub Repository Intelligence
+# Repo-Intel
 
 A Java-based tool for analyzing software repositories and helping developers understand unfamiliar codebases. It provides repository scanning, Java source analysis, GitHub integration, and access through both CLI and REST API interfaces.
 
